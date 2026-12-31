@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+@keyframes rise { from { opacity:0; transform:translateY(18px) } to { opacity:1; transform:none } }
+@keyframes drift { to { background-position:100% 50% } }
+@utility rise { animation: rise .6s cubic-bezier(.2,.8,.2,1) both; }
+@utility drift { background-size:250% 250%; animation: drift 9s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }

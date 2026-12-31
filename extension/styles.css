@@ -1,0 +1,23 @@
+.gate { --card:rgba(255,255,255,.88); --ink:#211047; --soft:#5b3f86; --line:#c9b6ea; --tint:rgba(27,20,100,.1); --p:0;
+  position:fixed; inset:0; display:flex; overflow:auto; padding:20px; color:var(--ink);
+  background:linear-gradient(var(--tint),var(--tint)), var(--img, url(bg.svg)) center/cover, #3b1c7a;
+  font:16px/1.6 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif; }
+.gate[data-theme="dark"] { --card:rgba(17,10,40,.85); --ink:#f4efff; --soft:#cbb8f5; --line:#5b4593; --tint:rgba(5,2,20,.5); }
+[hidden] { display:none !important; }
+.card { margin:auto; box-sizing:border-box; width:100%; max-width:480px; display:flex; flex-direction:column; gap:14px; text-align:center;
+  padding:32px; background:var(--card); backdrop-filter:blur(18px); border:1px solid rgba(255,255,255,.5); border-radius:32px;
+  box-shadow:0 30px 80px rgba(20,5,60,.5); animation:rise .7s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes rise { from { opacity:0; transform:translateY(40px) scale(.94); } }
+h1 { margin:0; font-size:32px; line-height:1.35; background:linear-gradient(90deg,#7c3aed,#ec4899,#f97316); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.msg { margin:0; font-size:20px; color:var(--soft); }
+label { display:flex; flex-direction:column; gap:4px; font-size:14px; }
+input, button { font:inherit; border-radius:999px; padding:11px 18px; border:2px solid var(--line); background:transparent; color:var(--ink); }
+input { text-align:center; }
+button { cursor:pointer; transition:transform .2s, filter .2s; }
+button:hover:not(:disabled) { transform:translateY(-2px); filter:brightness(1.1); }
+button:disabled { cursor:not-allowed; opacity:.65; }
+.primary { border:0; color:#fff; font-weight:700; background:linear-gradient(90deg,#7c3aed,#db2777); }
+.theme { align-self:flex-end; font-size:13px; padding:3px 12px; }
+.go { background:linear-gradient(90deg,rgba(236,72,153,.3),rgba(249,115,22,.3)) left/calc(var(--p)*100%) 100% no-repeat; }
+:focus-visible { outline:3px solid #f97316; outline-offset:2px; }
+@media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }

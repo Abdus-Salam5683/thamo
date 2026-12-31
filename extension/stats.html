@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>থামো ড্যাশবোর্ড</title>
+<style>
+body{margin:0;min-height:100vh;padding:24px;font:15px/1.6 system-ui,sans-serif;color:#211047;background:url(bg.svg) center/cover fixed}
+main{max-width:900px;margin:auto;display:grid;gap:16px}
+section{background:#ffffffe8;border-radius:24px;padding:20px;overflow-x:auto}
+h1{color:#fff;margin:0}h2{margin:0 0 8px;font-size:17px}a{color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:16px}.row>div{flex:1;min-width:150px}
+b{display:block;font-size:24px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:140px}
+.chart i{flex:1;background:linear-gradient(#ec4899,#7c3aed);border-radius:6px 6px 0 0;min-height:2px}
+input,button{font:inherit;padding:8px 14px;border-radius:999px;border:1px solid #c9b6ea;margin:4px}
+button{background:#7c3aed;color:#fff;cursor:pointer}
+</style></head><body><main>
+<h1>আপনার সময়ের হিসাব</h1><a href="popup.html">← সেটিংস</a>
+<section class="row" id="totals"></section>
+<section><h2>শেষ ৩০ দিন</h2><div class="chart" id="days"></div></section>
+<section><h2>শেষ ১২ মাস</h2><div class="chart" id="months"></div></section>
+<section><h2>সাইট অনুযায়ী (৩০ দিন)</h2><div id="sites"></div></section>
+<section><h2>সতর্কবার্তা (এই ডিভাইস)</h2><div id="actions"></div><h2>সাম্প্রতিক কারণ</h2><ul id="reasons"></ul><button id="csv">CSV নামান</button></section>
+<section id="admin" hidden><h2>সুপার অ্যাডমিন</h2><div id="admin-body"></div></section>
+<section><h2>অনলাইন সিঙ্ক (ঐচ্ছিক)</h2><p>চালু করলে সাইটের নাম, সময় ও লেখা কারণ সার্ভারে যাবে। অ্যাডমিন আপনার ইমেইল, মোট সময় ও সর্বশেষ ব্যবহারের দিন দেখতে পাবেন, আর সাইটের হিসাব দেখবেন সবার মিলিয়ে।</p>
+<form id="login"><input name="url" type="url" placeholder="https://your-app.vercel.app" required><input name="email" type="email" placeholder="ইমেইল" required><input name="password" type="password" placeholder="পাসওয়ার্ড (৮+)" minlength="8" required><input name="invite" placeholder="ইনভাইট কোড (নতুন হলে)"><button value="login">লগইন</button><button value="register">নতুন অ্যাকাউন্ট</button></form>
+<button id="logout">লগআউট</button><p id="status" role="status"></p></section>
+</main><script src="stats.js"></script></body></html>
